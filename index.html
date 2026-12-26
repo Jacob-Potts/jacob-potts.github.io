@@ -97,7 +97,9 @@
       "C++",
       "Python",
       "Bash",
+      "Verilog",
       "VHDL",
+      "FPGA Design",
       "MATLAB",
       "Qt",
       "GPIO",
@@ -188,7 +190,7 @@
         <div><span>Part no.</span><strong>JP-2028</strong></div>
         <div class="tb-wide"><span>Description</span><strong>Computer engineer — embedded software &amp; hardware test</strong></div>
         <div><span>Status</span><strong class="status"><i aria-hidden="true"></i>Open to roles</strong></div>
-        <div><span>Rev</span><strong>2026.10</strong></div>
+        <div><span>Rev</span><strong>2026.12</strong></div>
       </div>
 
 
@@ -225,7 +227,7 @@
           <h2 class="mini-head intro" style="--d: 0.75s">Features</h2>
           <ul class="features intro" style="--d: 0.8s">
             <li>Embedded Linux HAL and automated test software</li>
-            <li>C, C++, Python, Bash, VHDL, MATLAB, QML</li>
+            <li>C, C++, Python, Bash, Verilog, VHDL, MATLAB, QML</li>
             <li>Bench equipment: oscilloscope, multimeter, function generator, DC supply</li>
             <li>Test software used in qualification testing at ITL, an independent lab</li>
             <li>Based in Corona, California</li>
@@ -292,7 +294,7 @@
           <noscript>
             <p>USB-C power test software, embedded Linux HAL, GPIO, watchdog, Bluetooth status GUI,
               1080p/4K GUI scaling, iPerf network validation, burn-in rack debugging, DHCP boot fix,
-              hardware identification, VHDL, assembly, C++, circuits, MATLAB, CAD.</p>
+              hardware identification, Verilog and VHDL, assembly, C++, circuits, MATLAB, CAD.</p>
           </noscript>
         </div>
 
@@ -318,7 +320,7 @@
           </header>
 
           <dl class="readings">
-            <div><dt>7 / 10</dt><dd>faulty cables found on a burn-in rack</dd></div>
+            <div><dt>7 / 10</dt><dd>cables found faulty on a burn-in rack</dd></div>
             <div><dt>1080p → 4K</dt><dd>responsive scaling added to a test GUI</dd></div>
             <div><dt>ITL</dt><dd>qualification testing the test software supported</dd></div>
           </dl>
@@ -363,7 +365,7 @@
             <li>
               <h4>Boot-state bug</h4>
               <p>
-                Added automatic hardware identification to performance-verification
+                Added automatic hardware identification to production-verification
                 software, and fixed a boot failure by tracking connected hardware
                 and updating DHCP config files, so a stale configuration
                 no longer followed the tester from one device to the next.
@@ -403,14 +405,128 @@
         <h2 class="section-title"><span>3</span>Projects</h2>
 
         <p class="section-note">
-          Coursework and lab work from CSUF. More on
+          Coursework, lab work, and personal projects. More on
           <a href="https://github.com/Jacob-Potts" target="_blank" rel="noopener noreferrer">GitHub</a>.
         </p>
+
+        <div class="features-list">
+
+          <article class="feature" id="project-cheri">
+            <div class="feature-copy">
+              <p class="project-id">REF-01 · Computer security</p>
+              <h3>CHERI RISC-V Memory Safety Testing</h3>
+              <p>
+                Built a RISC-V simulator and CheriBSD system image from source on
+                Ubuntu for a two-person project, then ran C memory tests where
+                CHERI blocked out-of-bounds access and forged pointers that plain
+                RISC-V allowed.
+              </p>
+              <p class="project-tools">C · Ubuntu Linux · CheriBSD · VirtualBox</p>
+            </div>
+            <div class="feature-media">
+              <figure class="feature-main">
+                <a href="images/cheri-heap-test.webp" target="_blank" rel="noopener"><img src="images/cheri-heap-test.webp" width="862" height="398" loading="lazy" alt="Terminal output. The plain build reads past a 16-byte buffer and prints SECRET-KEY-1234. The CHERI build stops with exit status 162."></a>
+                <figcaption>The same C test built twice. The plain build leaks the secret key. The CHERI build is stopped by the hardware.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/cheri-results-table.webp" target="_blank" rel="noopener"><img src="images/cheri-results-table.webp" width="1400" height="728" loading="lazy" alt="Table of five memory bugs with and without CHERI. CHERI stopped four and missed the dangling stack pointer."></a>
+                <figcaption>All five tests. CHERI stopped four and missed the dangling stack pointer.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/cheri-forged-pointer.webp" target="_blank" rel="noopener"><img src="images/cheri-forged-pointer.webp" width="860" height="358" loading="lazy" alt="Terminal output. A pointer made from an integer works in the plain build and is stopped in the CHERI build."></a>
+                <figcaption>A pointer forged from an integer works on plain RISC-V and faults on CHERI.</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="feature" id="project-tug-of-war">
+            <div class="feature-copy">
+              <p class="project-id">REF-02 · FPGA design</p>
+              <h3>FPGA Tug of War Game</h3>
+              <p>
+                Built a two-player game on a three-person team with a state
+                machine, button debouncing, and a multiplexed 8-digit display. Met
+                timing at 100 MHz using under 1% of the FPGA's logic.
+              </p>
+              <p class="project-tools">Verilog · Vivado · Nexys 4 DDR</p>
+              <a class="btn" href="https://www.youtube.com/watch?v=ZIxEmUUWtnc" target="_blank" rel="noopener noreferrer">Watch the demo <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="feature-media">
+              <figure class="feature-main">
+                <a class="feature-video" href="https://www.youtube.com/watch?v=ZIxEmUUWtnc" target="_blank" rel="noopener noreferrer" aria-label="Watch the FPGA Tug of War demo on YouTube"><img src="images/tug-demo.jpg" width="1280" height="720" loading="lazy" alt="Nexys 4 DDR board running the tug of war game"></a>
+                <figcaption>Demo video, 1:08. Two players press their buttons to pull the rope to their side.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/tug-state-diagram.webp" target="_blank" rel="noopener"><img src="images/tug-state-diagram.webp" width="1117" height="338" loading="lazy" alt="State diagram with four states: setup, countdown, play and won. Reset returns to setup."></a>
+                <figcaption>The game controller has four states.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/tug-block-diagram.webp" target="_blank" rel="noopener"><img src="images/tug-block-diagram.webp" width="918" height="399" loading="lazy" alt="Block diagram of the button handlers, game controller, countdown timer, display and LED modules"></a>
+                <figcaption>How the Verilog modules connect.</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="feature" id="project-hamming">
+            <div class="feature-copy">
+              <p class="project-id">REF-03 · FPGA design</p>
+              <h3>Hamming(7,4) Error-Correcting Code</h3>
+              <p>
+                Designed an encoder and decoder that detects and corrects
+                single-bit errors. Verified with module and system-level
+                testbenches and demonstrated on physical hardware.
+              </p>
+              <p class="project-tools">Verilog · Vivado · Arty Z7-10</p>
+              <a class="btn" href="https://www.youtube.com/watch?v=lz1IHIOZy_c" target="_blank" rel="noopener noreferrer">Watch the demo <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="feature-media">
+              <figure class="feature-main">
+                <a class="feature-video" href="https://www.youtube.com/watch?v=lz1IHIOZy_c" target="_blank" rel="noopener noreferrer" aria-label="Watch the Hamming(7,4) demo on YouTube"><img src="images/hamming-demo.jpg" width="1280" height="720" loading="lazy" alt="Pressing buttons on the Arty Z7-10 board to flip bits while the LEDs show the corrected output"></a>
+                <figcaption>Demo video. The input is 1010. When one bit is flipped, the output LEDs still show 1010 and the RGB LED shows which bit was wrong.</figcaption>
+              </figure>
+              <figure class="feature-wide">
+                <a href="images/hamming-system-waveform.webp" target="_blank" rel="noopener"><img src="images/hamming-system-waveform.webp" width="1359" height="230" loading="lazy" alt="Vivado simulation waveform of the full encoder and decoder system testbench"></a>
+                <figcaption>System testbench in Vivado. Each of the seven bits is flipped in turn. Select to enlarge.</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="feature" id="project-linear-regression">
+            <div class="feature-copy">
+              <p class="project-id">REF-04 · Machine learning</p>
+              <h3>Linear Regression from Scratch</h3>
+              <p>
+                Wrote gradient descent in NumPy to predict house prices from 1,460
+                sales, matched scikit-learn's results, and tested how ridge
+                regularization reduces overfitting.
+              </p>
+              <p class="project-tools">Python · NumPy · pandas</p>
+              <a class="btn" href="https://github.com/Jacob-Potts/NeuralNetwork1-linreg_house_prices" target="_blank" rel="noopener noreferrer">View the code <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="feature-media">
+              <figure class="feature-main">
+                <a href="images/linreg-predicted-vs-actual.webp" target="_blank" rel="noopener"><img src="images/linreg-predicted-vs-actual.webp" width="1400" height="875" loading="lazy" alt="Scatter plot of predicted against actual sale price for 292 test houses"></a>
+                <figcaption>Predictions on 292 houses the model did not train on. Typical error (RMSE) is about $38,300.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/linreg-training-loss.webp" target="_blank" rel="noopener"><img src="images/linreg-training-loss.webp" width="1400" height="875" loading="lazy" alt="Training loss falling steeply and then flattening within 20 epochs"></a>
+                <figcaption>Training loss over the first 100 epochs.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/linreg-ridge.webp" target="_blank" rel="noopener"><img src="images/linreg-ridge.webp" width="1400" height="875" loading="lazy" alt="Bar chart. Test error drops from 279 to 33 thousand dollars as ridge strength goes from 0 to 1."></a>
+                <figcaption>Ridge cuts test error on an overfit model from $279k to $33k.</figcaption>
+              </figure>
+            </div>
+          </article>
+
+        </div>
+
+        <h3 class="mini-head more-coursework">More coursework</h3>
 
         <div class="projects">
 
           <article class="project-card" data-project="digital-logic">
-            <p class="project-id">REF-01 · Digital systems</p>
+            <p class="project-id">REF-05 · Digital systems</p>
             <h3>Circuit &amp; Digital Logic</h3>
             <p>
               Built and tested resistor circuits on the bench, designed
@@ -421,7 +537,7 @@
           </article>
 
           <article class="project-card" data-project="computer-organization">
-            <p class="project-id">REF-02 · Low-level</p>
+            <p class="project-id">REF-06 · Low-level</p>
             <h3>Computer Organization &amp; Assembly</h3>
             <p>
               Programmed directly against registers, memory addressing, and
@@ -432,7 +548,7 @@
           </article>
 
           <article class="project-card" data-project="cad-design">
-            <p class="project-id">REF-03 · Mechanical</p>
+            <p class="project-id">REF-07 · Mechanical</p>
             <h3>CAD &amp; Mechanical Design</h3>
             <p>
               Drew fully dimensioned parts and mechanical components, with an
@@ -465,11 +581,11 @@
             <tbody>
               <tr>
                 <th scope="row">Programming languages</th>
-                <td>C, C++, Python, Bash, MATLAB, QML, Verse</td>
+                <td>C, C++, Python, Bash, MATLAB, QML, Verse, ARM Assembly</td>
               </tr>
               <tr>
                 <th scope="row">Hardware description</th>
-                <td>VHDL</td>
+                <td>Verilog, VHDL</td>
               </tr>
               <tr>
                 <th scope="row">Version control &amp; tracking</th>
@@ -477,7 +593,7 @@
               </tr>
               <tr>
                 <th scope="row">Environment &amp; frameworks</th>
-                <td>Linux, Qt, VS Code, Minicom, MPLab</td>
+                <td>Linux, Qt, VS Code, Minicom, MPLab, Vivado</td>
               </tr>
               <tr>
                 <th scope="row">Simulation</th>
@@ -485,7 +601,7 @@
               </tr>
               <tr>
                 <th scope="row">Hardware &amp; interfaces</th>
-                <td>GPIO, EEPROM, USB-C power testing, network switches, Qualcomm hardware</td>
+                <td>GPIO, EEPROM, USB-C power testing, network switches, Qualcomm hardware, TM4C ARM microcontroller</td>
               </tr>
               <tr>
                 <th scope="row">Lab equipment</th>
@@ -528,7 +644,7 @@
           </div>
 
           <dl class="edu-stats">
-            <div><dt>GPA</dt><dd>3.32</dd></div>
+            <div><dt>GPA</dt><dd>3.37</dd></div>
             <div><dt>Expected</dt><dd>May 2028</dd></div>
           </dl>
 
@@ -538,11 +654,16 @@
         <ul class="courses">
           <li>Circuit Analysis</li>
           <li>C++ Object-Oriented Programming</li>
+          <li>Data Structures</li>
           <li>Digital Logic</li>
           <li>Computer Organization &amp; Assembly</li>
+          <li>Computer Design &amp; Organization</li>
+          <li>Advanced Digital Design (Verilog)</li>
+          <li>Cyber-Physical Systems Security</li>
+          <li>Probability &amp; Statistics</li>
+          <li>Modeling &amp; Simulation of Signals &amp; Systems</li>
           <li>Calculus I–III</li>
           <li>Linear Algebra &amp; Differential Equations</li>
-          <li>Modeling &amp; Simulation of Signals &amp; Systems</li>
         </ul>
 
       </section>
@@ -618,7 +739,8 @@
               <tr><td>B</td><td>Sep 2024</td><td>Started at Stater Bros. Markets, 24 hrs/week alongside a full course load.</td></tr>
               <tr><td>C</td><td>Jun 2026</td><td>Embedded Software Engineering Intern at RAVE Aerospace.</td></tr>
               <tr><td>D</td><td>Aug 2026</td><td>Internship complete. Test software supported qualification at ITL.</td></tr>
-              <tr class="rev-planned"><td>E</td><td>May 2028</td><td>Planned: B.S. and M.S. in Computer Engineering.</td></tr>
+              <tr><td>E</td><td>Dec 2026</td><td>Completed the CHERI RISC-V and FPGA tug of war projects at CSUF.</td></tr>
+              <tr class="rev-planned"><td>F</td><td>May 2028</td><td>Planned: B.S. and M.S. in Computer Engineering.</td></tr>
             </tbody>
           </table>
         </div>
@@ -642,7 +764,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>JP-2028 · Rev 2026.10</p>
+      <p>JP-2028 · Rev 2026.12</p>
       <p>© 2026 Jacob J. Potts</p>
       <a href="#top">Back to top ↑</a>
     </div>
